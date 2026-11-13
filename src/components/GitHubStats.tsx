@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { Star, GitFork, ExternalLink, Code, Users, GitBranch } from 'lucide-react'
 import { profile } from '../data/profile.ts'
 import { githubJson } from '../lib/github.ts'
+import InteractiveName from './InteractiveName.tsx'
 
 interface Repo {
   id: number
@@ -55,7 +56,7 @@ const GitHubStats = () => {
   }, [username])
 
   return (
-    <section id="github-stats" className="py-20 bg-background">
+    <section id="github-stats" className="pb-20 pt-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           ref={ref}
@@ -65,7 +66,7 @@ const GitHubStats = () => {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            GitHub <span className="gradient-text">Profile</span>
+            <InteractiveName name="GitHub Profile" highlight="Profile" />
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             My GitHub profile and repositories

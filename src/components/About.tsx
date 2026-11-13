@@ -1,8 +1,9 @@
-import React from 'react'
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { Code, Database, Brain, FileCode, Globe, Users, Lightbulb, Clock, Target, Eye, Sparkles, BookOpen, FileText } from 'lucide-react'
 import { profile } from '../data/profile.ts'
+import InteractiveName from './InteractiveName.tsx'
+import OrbitAvatar from './OrbitAvatar.tsx'
 
 const coreSkills = [
   { name: 'Python', icon: Code },
@@ -17,6 +18,8 @@ const coreSkills = [
   { name: 'PyTest', icon: Code },
   { name: 'REST APIs', icon: Globe },
   { name: 'Computer Networks', icon: Globe },
+  { name: 'LangChain', icon: Brain },
+  { name: 'Pinecone', icon: Code },
 ]
 
 const softSkills = [
@@ -38,7 +41,7 @@ const About = () => {
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 })
 
   return (
-    <section id="about" className="py-20 bg-background">
+    <section id="about" className="pb-20 pt-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           ref={ref}
@@ -48,25 +51,39 @@ const About = () => {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            About <span className="gradient-text">Me</span>
+            <InteractiveName name="About Me" highlight="Me" />
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             AI Orchestrator & Developer
           </p>
         </motion.div>
 
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.4 }}
-          >
-            <h3 className="text-2xl font-bold mb-4">AI Orchestrator & Developer</h3>
-            <p className="text-muted-foreground mb-6 leading-relaxed whitespace-pre-line">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="mx-auto mb-16 grid max-w-6xl items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-4"
+        >
+          <div className="glass-card relative order-2 overflow-hidden rounded-3xl p-6 sm:p-8">
+            <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-primary/5 blur-2xl" />
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-primary">Who I am</p>
+            <p className="mb-5 text-base leading-relaxed text-muted-foreground">
               {profile.bio}
             </p>
-            <div className="text-muted-foreground mb-6 leading-relaxed whitespace-pre-line text-sm">
+            <div className="space-y-4 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
               {profile.fullBio}
             </div>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={inView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.7, delay: 0.4 }}
+            className="order-1 flex justify-center lg:order-1"
+          >
+            <OrbitAvatar photoTarget="about" stageTarget="about" />
           </motion.div>
-        </div>
+        </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}

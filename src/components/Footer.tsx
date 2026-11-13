@@ -1,5 +1,3 @@
-// src/components/Footer.tsx
-import React from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Github, Linkedin, ArrowUp } from 'lucide-react'
@@ -13,7 +11,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-background border-t border-border/50 py-12">
+    <footer className="border-t border-border/50 bg-background/60 py-12 backdrop-blur-xl">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-3 gap-8 mb-8">
           <div>
@@ -49,7 +47,8 @@ const Footer = () => {
               <li><Link to="/" className="text-muted-foreground hover:text-primary transition-colors">Home</Link></li>
               <li><Link to="/about" className="text-muted-foreground hover:text-primary transition-colors">About</Link></li>
               <li><Link to="/arcade" className="text-muted-foreground hover:text-primary transition-colors">Arcade</Link></li>
-              
+              <li><Link to="/projects" className="text-muted-foreground hover:text-primary transition-colors">Projects</Link></li>
+              <li><Link to="/experience" className="text-muted-foreground hover:text-primary transition-colors">Experience</Link></li>
               <li><Link to="/contact" className="text-muted-foreground hover:text-primary transition-colors">Contact</Link></li>
             </ul>
           </div>

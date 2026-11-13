@@ -1,14 +1,14 @@
-// src/components/Contact.tsx
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { Mail, MapPin, Github, Linkedin, Instagram } from 'lucide-react'
 import { profile } from '../data/profile.ts'
+import InteractiveName from './InteractiveName.tsx'
 
 const Contact = () => {
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 })
 
   return (
-    <section id="contact" className="py-20 bg-background">
+    <section id="contact" className="pb-20 pt-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           ref={ref}
@@ -18,7 +18,7 @@ const Contact = () => {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Get In <span className="gradient-text">Touch</span>
+            <InteractiveName name="Get In Touch" highlight="Touch" />
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Have a project in mind or want to collaborate? Let's connect!
@@ -64,7 +64,7 @@ const Contact = () => {
                   href={profile.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  whileHover={{ scale: 1.1, color: '#6366F1' }}
+                  whileHover={{ scale: 1.1 }}
                   className="p-3 bg-muted rounded-lg text-muted-foreground hover:text-primary transition-colors"
                 >
                   <Github className="h-5 w-5" />
@@ -73,7 +73,7 @@ const Contact = () => {
                   href={profile.linkedIn}
                   target="_blank"
                   rel="noopener noreferrer"
-                  whileHover={{ scale: 1.1, color: '#8B5CF6' }}
+                  whileHover={{ scale: 1.1 }}
                   className="p-3 bg-muted rounded-lg text-muted-foreground hover:text-secondary transition-colors"
                 >
                   <Linkedin className="h-5 w-5" />
@@ -82,8 +82,8 @@ const Contact = () => {
                   href={profile.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  whileHover={{ scale: 1.1, color: '#E1306C' }}
-                  className="p-3 bg-muted rounded-lg text-muted-foreground hover:text-pink-500 transition-colors"
+                  whileHover={{ scale: 1.1 }}
+                  className="p-3 bg-muted rounded-lg text-muted-foreground hover:text-foreground transition-colors"
                 >
                   <Instagram className="h-5 w-5" />
                 </motion.a>

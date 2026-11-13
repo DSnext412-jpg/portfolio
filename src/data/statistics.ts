@@ -1,13 +1,10 @@
-
 export interface Statistic {
   id: string
   label: string
   value: number
   suffix?: string
-  prefix?: string
   icon: string
   color: string
-  increase?: boolean
 }
 
 export const statistics: Statistic[] = [
@@ -17,8 +14,7 @@ export const statistics: Statistic[] = [
     value: 17,
     suffix: '+',
     icon: 'code',
-    color: 'from-blue-500 to-cyan-400',
-    increase: true,
+    color: 'from-neutral-500 to-neutral-300',
   },
   {
     id: 'certificates',
@@ -26,8 +22,7 @@ export const statistics: Statistic[] = [
     value: 6,
     suffix: '+',
     icon: 'award',
-    color: 'from-purple-500 to-pink-400',
-    increase: true,
+    color: 'from-neutral-700 to-neutral-400',
   },
   {
     id: 'github',
@@ -35,8 +30,7 @@ export const statistics: Statistic[] = [
     value: 25,
     suffix: '+',
     icon: 'github',
-    color: 'from-gray-500 to-gray-400',
-    increase: true,
+    color: 'from-neutral-600 to-neutral-300',
   },
   {
     id: 'commits',
@@ -44,8 +38,7 @@ export const statistics: Statistic[] = [
     value: 0,
     suffix: '+',
     icon: 'git-commit',
-    color: 'from-green-500 to-emerald-400',
-    increase: true,
+    color: 'from-neutral-800 to-neutral-500',
   },
   {
     id: 'tech-learned',
@@ -53,8 +46,7 @@ export const statistics: Statistic[] = [
     value: 10,
     suffix: '+',
     icon: 'cpu',
-    color: 'from-orange-500 to-red-400',
-    increase: true,
+    color: 'from-neutral-700 to-neutral-500',
   },
   {
     id: 'years',
@@ -62,7 +54,6 @@ export const statistics: Statistic[] = [
     value: 4,
     suffix: '+',
     icon: 'calendar',
-    color: 'from-rose-500 to-pink-400',
-    increase: true,
+    color: 'from-neutral-500 to-neutral-200',
   },
 ]

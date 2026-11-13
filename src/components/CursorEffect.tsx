@@ -1,53 +1,60 @@
-// src/components/CursorEffect.tsx
-import React, { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { useEffect, useState } from 'react'
+import { motion, useMotionValue, useSpring } from 'framer-motion'
 
 const CursorEffect = () => {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
-  const [isHovering, setIsHovering] = useState(false)
+  const [enabled, setEnabled] = useState(false)
+  const [hovering, setHovering] = useState(false)
+
+  const x = useMotionValue(-100)
+  const y = useMotionValue(-100)
+
+  const ringX = useSpring(x, { stiffness: 260, damping: 24, mass: 0.6 })
+  const ringY = useSpring(y, { stiffness: 260, damping: 24, mass: 0.6 })
+  const dotX = useSpring(x, { stiffness: 900, damping: 45 })
+  const dotY = useSpring(y, { stiffness: 900, damping: 45 })
 
   useEffect(() => {
-    const updateMousePosition = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY })
+    const finePointer = window.matchMedia('(pointer: fine)').matches
+    if (!finePointer) return
+
+    setEnabled(true)
+
+    const updatePosition = (event: MouseEvent) => {
+      x.set(event.clientX)
+      y.set(event.clientY)
     }
 
-    const handleMouseEnter = (e: MouseEvent) => {
-      const target = e.target as HTMLElement
-      if (target.closest('button, a, input, textarea, select, [role="button"]')) {
-        setIsHovering(true)
-      } else {
-        setIsHovering(false)
-      }
+    const updateHover = (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null
+      setHovering(Boolean(target?.closest('a, button, input, textarea, select, [role="button"]')))
     }
 
-    window.addEventListener('mousemove', updateMousePosition)
-    window.addEventListener('mouseenter', handleMouseEnter)
-    window.addEventListener('mouseleave', () => setIsHovering(false))
+    window.addEventListener('mousemove', updatePosition)
+    window.addEventListener('mouseover', updateHover)
 
     return () => {
-      window.removeEventListener('mousemove', updateMousePosition)
-      window.removeEventListener('mouseenter', handleMouseEnter)
-      window.removeEventListener('mouseleave', () => setIsHovering(false))
+      window.removeEventListener('mousemove', updatePosition)
+      window.removeEventListener('mouseover', updateHover)
     }
-  }, [])
+  }, [x, y])
+
+  if (!enabled) return null
 
   return (
-    <motion.div
-      className="fixed top-0 left-0 pointer-events-none z-[9999]"
-      animate={{
-        x: mousePosition.x - 16,
-        y: mousePosition.y - 16,
-      }}
-      transition={{ type: 'spring', stiffness: 500, damping: 28 }}
-    >
-      <div
-        className={`w-8 h-8 rounded-full border-2 transition-all duration-300 ${isHovering
-            ? 'w-12 h-12 border-primary bg-primary/20'
-            : 'bg-transparent border-muted-foreground/50'
-          }`
-        }
+    <div aria-hidden className="pointer-events-none fixed inset-0 z-[9999] hidden md:block">
+      <motion.div
+        style={{ x: ringX, y: ringY }}
+        animate={{ scale: hovering ? 1.9 : 1, opacity: hovering ? 1 : 0.65 }}
+        transition={{ duration: 0.2 }}
+        className="absolute -left-4 -top-4 h-8 w-8 rounded-full border border-primary/60 bg-primary/10 backdrop-blur-[1px]"
       />
-    </motion.div>
+      <motion.div
+        style={{ x: dotX, y: dotY }}
+        animate={{ scale: hovering ? 0.6 : 1 }}
+        transition={{ duration: 0.15 }}
+        className="absolute -left-1 -top-1 h-2 w-2 rounded-full bg-gradient-to-br from-primary to-secondary"
+      />
+    </div>
   )
 }
 

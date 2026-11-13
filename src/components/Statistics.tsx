@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { Code2, Award, Github, GitCommit, Cpu, Calendar, type LucideIcon } from 'lucide-react'
@@ -6,6 +6,7 @@ import { useCountUp } from '../hooks/useCountUp'
 import { statistics } from '../data/statistics.ts'
 import { profile } from '../data/profile.ts'
 import { githubFetch, githubJson } from '../lib/github.ts'
+import InteractiveName from './InteractiveName.tsx'
 
 const iconMap: Record<string, LucideIcon> = {
   code: Code2,
@@ -62,7 +63,7 @@ const Statistics = () => {
   })
 
   return (
-    <section id="statistics" className="py-20 bg-background">
+    <section id="statistics" className="pb-20 pt-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           ref={ref}
@@ -72,7 +73,7 @@ const Statistics = () => {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Impact & <span className="gradient-text">Achievements</span>
+            <InteractiveName name="Impact & Achievements" highlight="Achievements" />
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Numbers that reflect my dedication and growth in the tech industry

@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
-import { ExternalLink, TrendingUp, Award, CheckCircle, Code } from 'lucide-react'
+import { ExternalLink, Award, CheckCircle, Code } from 'lucide-react'
 import { codingProfiles } from '../data/codingProfiles.ts'
+import InteractiveName from './InteractiveName.tsx'
 
 interface PlatformStats {
   platform: string
@@ -56,7 +57,7 @@ const CodingProfiles = () => {
   const getStats = (platform: string) => stats[platform]
 
   return (
-    <section id="coding-profiles" className="py-20 bg-background">
+    <section id="coding-profiles" className="pb-20 pt-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           ref={ref}
@@ -66,7 +67,7 @@ const CodingProfiles = () => {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Coding <span className="gradient-text">Profiles</span>
+            <InteractiveName name="Coding Profiles" highlight="Profiles" />
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Track across multiple platforms showing competitive programming journey

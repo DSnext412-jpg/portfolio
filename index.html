@@ -3,7 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio</title>
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="color-scheme" content="dark light" />
+    <script>
+      try {
+        const stored = localStorage.getItem('theme')
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (stored ? stored === 'dark' : prefersDark) {
+          document.documentElement.classList.add('dark')
+        }
+      } catch (error) {}
+    </script>
+    <meta
+      name="description"
+      content="Dipak Sonawane — AI Orchestrator & Developer building intelligent, interactive web experiences with Python, SQL and modern frontend tools."
+    />
+    <meta name="author" content="Dipak Sonawane" />
+    <meta property="og:title" content="Dipak Sonawane — AI Orchestrator & Developer" />
+    <meta
+      property="og:description"
+      content="Portfolio of Dipak Sonawane: projects, experience, GitHub stats and coding profiles."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/images/favicon.png" />
+    <link rel="shortcut icon" type="image/png" href="/images/favicon.png" />
+    <link rel="apple-touch-icon" sizes="512x512" href="/images/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Dipak Sonawane — AI Orchestrator & Developer</title>
   </head>
   <body>
     <div id="root"></div>

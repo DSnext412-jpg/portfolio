@@ -1,5 +1,3 @@
-// src/components/ThemeSwitcher.tsx
-import React from 'react'
 import { motion } from 'framer-motion'
 import { Moon, Sun } from 'lucide-react'
 import { useTheme } from '../hooks/useTheme'
