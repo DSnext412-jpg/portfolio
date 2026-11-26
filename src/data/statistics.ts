@@ -11,7 +11,7 @@ export const statistics: Statistic[] = [
   {
     id: 'projects',
     label: 'Projects Completed',
-    value: 17,
+    value: 23,
     suffix: '+',
     icon: 'code',
     color: 'from-neutral-500 to-neutral-300',
@@ -19,7 +19,7 @@ export const statistics: Statistic[] = [
   {
     id: 'certificates',
     label: 'Certificates Earned',
-    value: 6,
+    value: 11,
     suffix: '+',
     icon: 'award',
     color: 'from-neutral-700 to-neutral-400',
@@ -27,7 +27,7 @@ export const statistics: Statistic[] = [
   {
     id: 'github',
     label: 'GitHub Repositories',
-    value: 25,
+    value: 30,
     suffix: '+',
     icon: 'github',
     color: 'from-neutral-600 to-neutral-300',
